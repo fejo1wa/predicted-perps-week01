@@ -282,7 +282,11 @@ async function runTranche(state) {
       console.log(`  ${symbol}: quantity rounds below minimum, skipping`);
       continue;
     }
-    const limitPrice = mid * (side === "buy" ? 1 + CROSS_BPS / 10000 : 1 - CROSS_BPS / 10000);
+    const rawLimit = mid * (side === "buy" ? 1 + CROSS_BPS / 10000 : 1 - CROSS_BPS / 10000);
+    // Venue price tick is 5 significant figures (BTC tick 1 at ~49821,
+    // verified live). Round through the mid: buys up, sells down.
+    const tick = 10 ** (Math.floor(Math.log10(rawLimit)) - 4);
+    const limitPrice = (side === "buy" ? Math.ceil(rawLimit / tick) : Math.floor(rawLimit / tick)) * tick;
     await placeOrder(state, { symbol, side, qty, limitPrice });
   }
 
