@@ -193,15 +193,15 @@ async function fetchMids() {
 
 // ---------------------------------------------------------------- orders ---
 
-function roundQty(rawQty, rule) {
+const QTY_DECIMALS = { BTC: 5, ETH: 4, SOL: 2 }; // venue increments, verified live
+function roundQty(rawQty, rule, base) {
   let qty = Math.abs(rawQty);
   if (rule?.increment > 0) {
     qty = Math.floor(qty / rule.increment) * rule.increment;
   }
-  // Venue qty increment is 0.00001 (verified live); floor to 5dp when the
-  // instruments list does not name a coarser step.
-  qty = Math.floor(qty * 1e5) / 1e5;
-  qty = Number(qty.toFixed(5));
+  const dec = QTY_DECIMALS[base] ?? 5;
+  qty = Math.floor(qty * 10 ** dec) / 10 ** dec;
+  qty = Number(qty.toFixed(dec));
   if (rule?.minQty > 0 && qty < rule.minQty) return 0;
   return qty;
 }
@@ -277,7 +277,7 @@ async function runTranche(state) {
     if (Math.abs(deltaUsd) < MIN_TRADE_USD) continue;
 
     const side = deltaUsd > 0 ? "buy" : "sell";
-    const qty = roundQty(deltaUsd / mid, rules[symbol]);
+    const qty = roundQty(deltaUsd / mid, rules[symbol], base);
     if (qty <= 0) {
       console.log(`  ${symbol}: quantity rounds below minimum, skipping`);
       continue;
