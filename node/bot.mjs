@@ -198,8 +198,10 @@ function roundQty(rawQty, rule) {
   if (rule?.increment > 0) {
     qty = Math.floor(qty / rule.increment) * rule.increment;
   }
-  // Trim float noise while keeping enough precision for BTC-sized orders.
-  qty = Number(qty.toFixed(6));
+  // Venue qty increment is 0.00001 (verified live); floor to 5dp when the
+  // instruments list does not name a coarser step.
+  qty = Math.floor(qty * 1e5) / 1e5;
+  qty = Number(qty.toFixed(5));
   if (rule?.minQty > 0 && qty < rule.minQty) return 0;
   return qty;
 }
