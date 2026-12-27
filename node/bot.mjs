@@ -224,7 +224,7 @@ async function placeOrder(state, { symbol, side, qty, limitPrice }) {
     type: "limit",
     qty: String(qty),
     limit_price: limitPrice.toFixed(2),
-    time_in_force: "ioc",
+    time_in_force: "day", // venue accepts only day/gtc; limit is 25bps through mid
     client_order_id: clientOrderId,
   };
 

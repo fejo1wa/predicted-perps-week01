@@ -29,7 +29,7 @@ drawdowns is how you win. So this bot is deliberately boring:
 
 Prices come from Hyperliquid's public `allMids` endpoint (predicted.gg
 serves account and positions, not market quotes). Orders are limit orders
-priced 25 bps through the mid with `time_in_force: "ioc"`, so they fill
+priced 25 bps through the mid with `time_in_force: "day"`, so they fill
 immediately at roughly the mid or not at all — no stale resting orders.
 
 ## Layout
