@@ -1,0 +1,10 @@
+# Bot runtime state (order counter + trend averages) — never commit
+breakwater-state.json
+node/breakwater-state.json
+*-state.json
+
+# Local smoke-test output from main.ts
+output/
+
+node_modules/
+.env
