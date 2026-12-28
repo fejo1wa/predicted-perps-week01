@@ -1,5 +1,9 @@
 # Breakwater Perps Momentum
 
+[![make.fun bounty](https://make.fun/badge/predicted-perps-week-01.svg)](https://make.fun/bounty/predicted-perps-week-01)
+[![rank](https://make.fun/badge/predicted-perps-week-01/fejo1wa/predicted-perps-week01/rank.svg)](https://make.fun/bounty/predicted-perps-week-01)
+[![reward](https://make.fun/badge/predicted-perps-week-01/fejo1wa/predicted-perps-week01/reward.svg)](https://make.fun/bounty/predicted-perps-week-01)
+
 A live paper-trading entry for **predicted-perps-week-01** on
 [predicted.gg](https://predicted.gg): a small, slow, diversified trend bot
 for USD crypto perpetuals, built for a scoring rule that hates variance.
